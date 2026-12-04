@@ -105,6 +105,50 @@ function copyToClipboard() {
     });
 }
 
+// --- ІНІЦІАЛІЗАЦІЯ ПРИ ЗАВАНТАЖЕННІ ---
 document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. Автоматично підставляємо СЬОГОДНІШНЮ дату в поле закриття
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    document.getElementById('closingDate').value = `${yyyy}-${mm}-${dd}`;
+
+    // 2. Прив'язуємо кнопку
     document.getElementById('calculateBtn').addEventListener('click', calculateFee);
+
+    // 3. Робимо розумну вставку дати активації (з буфера обміну)
+    document.getElementById('activationDate').addEventListener('paste', function(e) {
+        e.preventDefault();
+        let pastedText = (e.clipboardData || window.clipboardData).getData('text');
+        pastedText = pastedText.trim();
+        
+        // Витягуємо всі цифри зі вставленого тексту
+        let parts = pastedText.match(/\d+/g);
+        
+        if (parts && parts.length === 3) {
+            let day, month, year;
+            
+            // Якщо перша частина має 4 цифри (наприклад, 2026-12-01)
+            if (parts[0].length === 4) {
+                year = parts[0];
+                month = parts[1];
+                day = parts[2];
+            } else {
+                // Якщо формат звичайний (наприклад, 01.12.2026)
+                day = parts[0];
+                month = parts[1];
+                year = parts[2];
+            }
+            
+            // Додаємо нулі, якщо треба
+            if(month.length === 1) month = '0' + month;
+            if(day.length === 1) day = '0' + day;
+            
+            // Формат, який очікує type="date"
+            let formattedDate = `${year}-${month}-${day}`;
+            this.value = formattedDate;
+        }
+    });
 });
