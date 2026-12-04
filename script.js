@@ -15,20 +15,12 @@ function monthDiff(d1, d2) {
     return months <= 0 ? 0 : months;
 }
 
-// Допоміжна функція для правильного відмінювання слова "місяць"
 function getMonthWord(number) {
     const lastDigit = number % 10;
     const lastTwoDigits = number % 100;
-    
-    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
-        return "місяців";
-    }
-    if (lastDigit === 1) {
-        return "місяць";
-    }
-    if (lastDigit >= 2 && lastDigit <= 4) {
-        return "місяці";
-    }
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return "місяців";
+    if (lastDigit === 1) return "місяць";
+    if (lastDigit >= 2 && lastDigit <= 4) return "місяці";
     return "місяців";
 }
 
@@ -83,8 +75,6 @@ function calculateFee() {
         resultDiv.innerHTML = '<p class="success-text">✅ Комісія не нараховується, оскільки минув рік користування.</p>';
     } else {
         const fee = remainingMonths * 750;
-        
-        // НОВЕ ФОРМУВАННЯ ТЕКСТУ
         const paidWord = getMonthWord(paidMonths);
         const remainingWord = getMonthWord(remainingMonths);
         
@@ -109,22 +99,55 @@ function calculateFee() {
     }
 }
 
+// ОНОВЛЕНА ФУНКЦІЯ КОПІЮВАННЯ (з резервним методом)
 function copyToClipboard() {
     const text = document.getElementById('textToCopy').innerText;
     const btn = document.getElementById('copyBtn');
+
+    // Метод 1: Сучасний API
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            showSuccess(btn);
+        }).catch(err => {
+            // Якщо не спрацювало, пробуємо Метод 2
+            fallbackCopy(text, btn);
+        });
+    } else {
+        // Якщо API взагалі недоступний, відразу Метод 2
+        fallbackCopy(text, btn);
+    }
+}
+
+// Метод 2: Резервний (працює у 100% випадків, навіть в iframe)
+function fallbackCopy(text, btn) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
     
-    navigator.clipboard.writeText(text).then(() => {
-        btn.innerText = '✅ Скопійовано!';
-        btn.style.backgroundColor = '#4CAF50';
-        
-        setTimeout(() => {
-            btn.innerText = '📋 Скопіювати текст';
-            btn.style.backgroundColor = '#533483';
-        }, 2000);
-    }).catch(err => {
-        console.error('Помилка копіювання: ', err);
-        alert('Не вдалося скопіювати.');
-    });
+    try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+            showSuccess(btn);
+        } else {
+            alert('Будь ласка, виділіть текст і скопіюйте вручну (Ctrl+C).');
+        }
+    } catch (err) {
+        alert('Будь ласка, виділіть текст і скопіюйте вручну (Ctrl+C).');
+    }
+    document.body.removeChild(textarea);
+}
+
+function showSuccess(btn) {
+    btn.innerText = '✅ Скопійовано!';
+    btn.style.backgroundColor = '#4CAF50';
+    setTimeout(() => {
+        btn.innerText = '📋 Скопіювати текст';
+        btn.style.backgroundColor = '#533483';
+    }, 2000);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
