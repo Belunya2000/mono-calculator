@@ -3,15 +3,21 @@ body {
     background-color: #1a1a2e;
     color: #ffffff;
     margin: 0;
-    width: 380px; /* Фіксована ширина для віконця розширення */
+    min-height: 100vh; /* Розтягує фон на весь екран */
     display: flex;
-    justify-content: center;
+    justify-content: center; /* Центрує по горизонталі */
+    align-items: center; /* Центрує по вертикалі */
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .container {
     background-color: #16213e;
     padding: 20px;
     width: 100%;
+    max-width: 400px; /* Обмежує ширину, щоб не розтягувалось на весь екран */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     box-sizing: border-box;
 }
 
