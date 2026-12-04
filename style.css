@@ -3,22 +3,34 @@ body {
     background-color: #1a1a2e;
     color: #ffffff;
     margin: 0;
-    min-height: 100vh; /* Розтягує фон на весь екран */
-    display: flex;
-    justify-content: center; /* Центрує по горизонталі */
-    align-items: center; /* Центрує по вертикалі */
-    padding: 20px;
     box-sizing: border-box;
+    width: 380px; /* Ширина для віконця розширення */
+    max-width: 100%;
 }
 
 .container {
     background-color: #16213e;
     padding: 20px;
     width: 100%;
-    max-width: 400px; /* Обмежує ширину, щоб не розтягувалось на весь екран */
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     box-sizing: border-box;
+}
+
+/* Цей блок спрацює ТІЛЬКИ на великих екранах (на сайті) */
+@media (min-width: 500px) {
+    body {
+        width: 100vw;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
 }
 
 .card-image {
