@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор комісії Mono Iron</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <img src="iron-card.png" alt="Mono Iron Card" class="card-image" onerror="this.style.display='none'">
+        
+        <h2>💳 Розрахунок комісії</h2>
+        <p class="subtitle">Закриття картки до року</p>
+
+        <div class="input-group">
+            <label for="activationDate">Дата активації картки:</label>
+            <input type="date" id="activationDate">
+        </div>
+
+        <div class="input-group">
+            <label for="closingDate">Планова дата закриття картки:</label>
+            <input type="date" id="closingDate">
+        </div>
+
+        <button id="calculateBtn">Розрахувати</button>
+
+        <div id="result" class="result-box">
+            <!-- Тут з'явиться результат -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
