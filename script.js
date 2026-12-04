@@ -47,10 +47,11 @@ function calculateFee() {
     const firstChargeDate = addMonths(activationDate, 1);
 
     if (closingDate < firstChargeDate) {
+        // ТУТ ВНЕСЕНО ЗМІНИ (прибрано слова "без комісії")
         resultDiv.innerHTML = `
             <p class="success-text">✅ Комісія не нараховується (закриття до першого списання).</p>
             <p style="margin-top: 10px; color: #c0c0c0;">
-                🆘 Оскільки першого списання ще не було, для коректного закриття картки без комісії, 
+                🆘 Оскільки першого списання ще не було, для коректного закриття картки, 
                 <b>будь ласка, зверніться до СВ</b>.
             </p>
         `;
@@ -99,26 +100,21 @@ function calculateFee() {
     }
 }
 
-// ОНОВЛЕНА ФУНКЦІЯ КОПІЮВАННЯ (з резервним методом)
 function copyToClipboard() {
     const text = document.getElementById('textToCopy').innerText;
     const btn = document.getElementById('copyBtn');
 
-    // Метод 1: Сучасний API
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => {
             showSuccess(btn);
         }).catch(err => {
-            // Якщо не спрацювало, пробуємо Метод 2
             fallbackCopy(text, btn);
         });
     } else {
-        // Якщо API взагалі недоступний, відразу Метод 2
         fallbackCopy(text, btn);
     }
 }
 
-// Метод 2: Резервний (працює у 100% випадків, навіть в iframe)
 function fallbackCopy(text, btn) {
     const textarea = document.createElement('textarea');
     textarea.value = text;
